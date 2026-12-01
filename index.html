@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harper &amp; Vale Realty · Scottsdale Luxury Homes (Demo)</title>
+<meta name="description" content="Scottsdale and Paradise Valley luxury homes. Search listings, get a home valuation and book a private showing. Demo real estate website.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harper & Vale Realty · Scottsdale Luxury Homes">
+<meta property="og:description" content="Search homes, book a private showing, get your home's value. Demo website.">
+<meta property="og:image" content="https://reodelbasalan.github.io/real-estate-sample/assets/og.jpg">
+<meta property="og:url" content="https://reodelbasalan.github.io/real-estate-sample/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314171A'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' fill='%23C9A66B' text-anchor='middle'%3EHV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: US luxury-brokerage pattern (full-bleed hero + search, listing grid, valuation, showings). Graphite ink, desert sand ground, brass accent. */
+:root{
+ --ink:#14171A; --ink2:#22272c; --sand:#F5F1EA; --surface:#fff; --muted:#5d636a; --brass:#B08A4F; --brass-l:#C9A66B; --line:#E4DED3;
+ --sale:#2F6B4F; --pend:#B7791F; --sold:#8A3B3B;
+ --ease:cubic-bezier(.2,.8,.2,1); --serif:'Cormorant Garamond',Georgia,serif; --sans:Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--sand);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;scroll-margin-top:70px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(42px,7vw,84px)}
+h2{font-size:clamp(32px,4.8vw,54px);margin-bottom:10px}
+h3{font-size:26px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+.lead{color:var(--muted);font-size:clamp(16px,2vw,18px);max-width:60ch}
+.sample{display:inline-block;font:700 10px var(--sans);letter-spacing:.1em;background:#FFF2CC;color:#7a5b00;padding:2px 7px;border-radius:3px;vertical-align:middle}
+:focus-visible{outline:2px solid var(--brass-l);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 28px;background:var(--ink);color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:background .25s,color .25s,transform .2s var(--ease)}
+.btn:hover{background:var(--brass);border-color:var(--brass)}
+.btn.light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}.btn.light:hover{background:#fff;color:var(--ink)}
+.btn.brass{background:var(--brass);border-color:var(--brass)}.btn.brass:hover{background:var(--ink);border-color:var(--ink)}
+.demo{background:#000;color:#bbb;text-align:center;font-size:12px;letter-spacing:.04em;padding:6px 12px}
+.demo b{color:var(--brass-l)}
+.demo{white-space:nowrap;overflow:hidden;height:26px;line-height:14px}
+
+/* header over hero */
+header{position:fixed;left:0;right:0;top:26px;z-index:40;transition:background .35s,top .35s,box-shadow .35s;color:#fff}
+header.solid{top:0;background:rgba(20,23,26,.96);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{text-decoration:none;font:600 26px var(--serif);letter-spacing:.04em;white-space:nowrap}
+.logo small{display:block;font:600 9.5px var(--sans);letter-spacing:.32em;color:var(--brass-l);margin-top:-2px}
+nav.links{display:flex;gap:30px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+nav.links a{text-decoration:none;opacity:.85;position:relative}
+nav.links a:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--brass-l);transition:right .3s var(--ease)}
+nav.links a:hover{opacity:1}nav.links a:hover:after{right:0}
+header .btn{min-height:42px;padding:10px 18px;font-size:11.5px}
+
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;padding:0}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translate(-1%,-1%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.65) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:56px}
+.hero .eyebrow{color:var(--brass-l)}
+.hero p{font-size:clamp(16px,2vw,19px);max-width:52ch;opacity:.9;margin:16px 0 28px}
+.rise{animation:rise 1s var(--ease) both}.r2{animation-delay:.15s}.r3{animation-delay:.3s}.r4{animation-delay:.45s}
+@keyframes rise{from{transform:translateY(20px)}to{transform:none}}
+.search{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;background:#fff;color:var(--ink);box-shadow:0 24px 50px rgba(0,0,0,.3);max-width:900px}
+.search label{display:block;padding:12px 18px 0;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.search .f{border-right:1px solid var(--line)}
+.search input,.search select{all:unset;box-sizing:border-box;width:100%;padding:4px 18px 14px;font-size:16px;font-weight:500;cursor:text}
+.search select{cursor:pointer}
+.search .btn{min-height:100%;border:0}
+
+/* stats */
+.stats{background:var(--ink);color:#fff;padding:34px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats b{display:block;font:600 clamp(32px,4vw,46px) var(--serif);color:var(--brass-l);font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#aab0b6}
+
+/* listings */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{all:unset;cursor:pointer;padding:9px 16px;border:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--surface);transition:all .2s}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--surface);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(20,23,26,.14)}
+.card .ph{position:relative;aspect-ratio:3/2;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card:hover .ph img{transform:scale(1.07)}
+.badge{position:absolute;left:14px;top:14px;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px}
+.b-sale{background:var(--sale)}.b-pend{background:var(--pend)}.b-sold{background:var(--sold)}
+.fav{all:unset;cursor:pointer;position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .2s}
+.fav:hover{transform:scale(1.1)}.fav[aria-pressed="true"] svg{fill:#c0392b;stroke:#c0392b}
+.card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.price{font:600 30px var(--serif)}
+.addr{color:var(--muted);font-size:14.5px}
+.specs{display:flex;gap:16px;font-size:13.5px;font-weight:600;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.specs span{color:var(--muted);font-weight:500}
+.card .show{all:unset;cursor:pointer;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);display:flex;gap:8px;align-items:center}
+.card .show:hover{color:var(--ink)}
+.card.hide{display:none}
+
+/* valuation */
+.val{position:relative;color:#fff;overflow:hidden;background:var(--ink)}
+.val>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.val .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.val .lead{color:#d0d4d8}
+.vform{background:rgba(255,255,255,.97);color:var(--ink);padding:28px;display:grid;gap:12px}
+.vform label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.vform input,.vform select,.modal input{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);padding:12px 14px;min-height:50px;background:#fff;color:var(--ink);border-radius:0}
+.vform input:focus,.modal input:focus{outline:none;border-color:var(--brass)}
+.ok{display:none;background:#eef6f0;color:#1f4d36;padding:14px;font-weight:600;font-size:14.5px}
+
+/* neighborhoods */
+.hoods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hood{position:relative;aspect-ratio:4/5;overflow:hidden;color:#fff;text-decoration:none;display:block}
+.hood img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.hood:hover img{transform:scale(1.08)}
+.hood div{position:absolute;inset:auto 0 0 0;padding:60px 22px 22px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.hood h3{font-size:30px}
+.hood span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-l)}
+
+/* agent + reviews */
+.agent .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.portrait{aspect-ratio:4/5;background:linear-gradient(160deg,#d8cfbf,#b9ac96);display:grid;place-items:center;text-align:center;color:#5d5444;font-weight:600;font-size:14px;letter-spacing:.06em;position:relative}
+.portrait b{display:block;font:600 64px var(--serif);color:#fff;letter-spacing:.04em}
+.quote{border-left:2px solid var(--brass);padding:6px 0 6px 22px;margin:22px 0}
+.quote p{font:500 26px/1.3 var(--serif)}
+.quote small{display:block;margin-top:10px;color:var(--muted);font-weight:600}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.rev{background:var(--surface);padding:24px}
+.rev .st{color:var(--brass);letter-spacing:3px}
+.rev p{font:500 20px/1.35 var(--serif);margin:10px 0 12px}
+.rev small{color:var(--muted);font-size:13px;font-weight:600}
+
+/* contact + footer */
+.cta{background:var(--ink);color:#fff;text-align:center}
+.cta h2{color:#fff}.cta .lead{color:#c3c8cd;margin:0 auto 26px}
+footer{background:#0c0e10;color:#8e959c;font-size:13px;padding:30px 0;text-align:center;line-height:1.9}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,12,14,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--surface);width:100%;max-width:520px;max-height:92vh;overflow:auto;animation:up .4s var(--ease)}
+@keyframes up{from{transform:translateY(30px)}}
+.sheet .top{display:flex;gap:14px;padding:18px;border-bottom:1px solid var(--line);align-items:center}
+.sheet .top img{width:84px;height:64px;object-fit:cover}
+.sheet .top b{display:block;font:600 22px var(--serif)}
+.sheet .top span{font-size:13px;color:var(--muted)}
+.x{all:unset;cursor:pointer;margin-left:auto;font-size:26px;line-height:1;padding:4px 8px}
+.sheet .in{padding:20px 18px 22px;display:grid;gap:16px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.days,.tms{display:grid;gap:8px}
+.days{grid-template-columns:repeat(6,1fr)}.tms{grid-template-columns:repeat(4,1fr)}
+.pill{all:unset;cursor:pointer;text-align:center;border:1px solid var(--line);padding:9px 2px;font-size:12px;font-weight:600;transition:all .2s}
+.pill b{display:block;font:600 20px var(--serif)}
+.pill[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill:disabled{opacity:.3;cursor:not-allowed}
+.typ{display:flex;gap:8px}.typ .pill{flex:1;padding:10px}
+.err{color:#a33;font-size:13.5px;font-weight:600;min-height:18px}
+.conf{display:none;text-align:center;padding:30px 20px}
+.conf .tick{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:var(--sale);display:grid;place-items:center;animation:pop .5s var(--ease)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}.rv.d2{transition-delay:.12s}.rv.d3{transition-delay:.24s}
+
+@media(max-width:960px){
+ nav.links{display:none}
+ .grid,.hoods,.revs{grid-template-columns:1fr 1fr}
+ .val .wrap,.agent .wrap{grid-template-columns:1fr}
+ .search{grid-template-columns:1fr 1fr}.search .f:first-child{grid-column:span 2;border-right:0;border-bottom:1px solid var(--line)}.search .btn{grid-column:span 2;min-height:52px}
+ .stats .wrap{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ section{padding:54px 0}
+ header{top:26px}
+ .hide-s{display:none}
+ .logo{font-size:22px}
+ header .btn{padding:10px 12px;letter-spacing:.08em}
+ .hero{min-height:88vh}
+ .grid,.hoods,.revs{grid-template-columns:1fr}
+ .hood{aspect-ratio:16/10}
+ .days{grid-template-columns:repeat(3,1fr)}.tms{grid-template-columns:repeat(3,1fr)}
+ .agent .portrait{aspect-ratio:16/10}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>DEMO WEBSITE</b> · Fictional brokerage<span class="hide-s">. Listings, prices, stats and reviews are samples</span>.</div>
+<header id="hdr"><div class="wrap">
+ <a class="logo" href="#top">Harper &amp; Vale<small>SCOTTSDALE · ARIZONA</small></a>
+ <nav class="links"><a href="#listings">Listings</a><a href="#value">Home value</a><a href="#areas">Neighborhoods</a><a href="#agent">About</a></nav>
+ <a class="btn brass" href="#listings">Book a showing</a>
+</div></header>
+
+<main id="top">
+<section class="hero" id="hero">
+ <img src="assets/hero.webp" width="1920" height="1280" fetchpriority="high" alt="Modern luxury home with an infinity pool at dusk">
+ <div class="wrap">
+  <div class="eyebrow rise">Scottsdale · Paradise Valley · North Phoenix</div>
+  <h1 class="rise r2">Find the home<br>that feels like arrival.</h1>
+  <p class="rise r3">Luxury homes, private showings and honest pricing advice from a local team that knows every street.</p>
+  <form class="search rise r4" id="search">
+   <div class="f"><label for="loc">Location</label><input id="loc" placeholder="City, neighborhood or ZIP"></div>
+   <div class="f"><label for="beds">Beds</label><select id="beds"><option value="0">Any</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div>
+   <div class="f"><label for="max">Max price</label><select id="max"><option value="99">Any</option><option value="2">$2M</option><option value="4">$4M</option><option value="7">$7M</option></select></div>
+   <button class="btn brass" type="submit">Search</button>
+  </form>
+ </div>
+</section>
+
+<div class="stats"><div class="wrap">
+ <div><b class="count" data-to="412" data-pre="$" data-suf="M">$412M</b><span>Sold volume <span class="sample">SAMPLE</span></span></div>
+ <div><b class="count" data-to="180" data-suf="+">180+</b><span>Homes closed</span></div>
+ <div><b class="count" data-to="98" data-suf="%">98%</b><span>List-to-sale price</span></div>
+ <div><b class="count" data-to="14" data-suf=" yrs">14 yrs</b><span>In Scottsdale</span></div>
+</div></div>
+
+<section id="listings"><div class="wrap">
+ <div class="head">
+  <div><div class="eyebrow rv">Featured listings <span class="sample">SAMPLE</span></div><h2 class="rv">Homes on the market now.</h2></div>
+  <div class="filters rv" id="filters"><button class="fbtn" aria-pressed="true" data-f="all">All</button><button class="fbtn" aria-pressed="false" data-f="sale">For sale</button><button class="fbtn" aria-pressed="false" data-f="pend">Pending</button><button class="fbtn" aria-pressed="false" data-f="sold">Sold</button></div>
+ </div>
+ <div class="grid" id="grid">
+  <article class="card rv" data-s="sale" data-beds="5" data-price="6.25"><div class="ph"><img src="assets/villa_2.webp" width="900" height="600" loading="lazy" alt="White modern farmhouse homes with palm trees"><span class="badge b-sale">For sale</span><button class="fav" aria-pressed="false" aria-label="Save home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="2"><path d="M12 21s-8-5.3-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5.7-8 11-8 11z"/></svg></button></div><div class="body"><div class="price">$6,250,000</div><div class="addr">7420 E Desert Crest Dr, Paradise Valley, AZ</div><div class="specs">5 <span>bd</span> 6 <span>ba</span> 6,840 <span>sqft</span></div><button class="show" data-home="7420 E Desert Crest Dr" data-img="assets/villa_2.webp" data-price="$6,250,000">Book a private showing →</button></div></article>
+  <article class="card rv d2" data-s="sale" data-beds="4" data-price="3.4"><div class="ph"><img src="assets/living_0.webp" width="900" height="614" loading="lazy" alt="Bright living room with white walls and soft furniture"><span class="badge b-sale">For sale</span><button class="fav" aria-pressed="false" aria-label="Save home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="2"><path d="M12 21s-8-5.3-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5.7-8 11-8 11z"/></svg></button></div><div class="body"><div class="price">$3,395,000</div><div class="addr">10125 N Saguaro View Ln, Scottsdale, AZ</div><div class="specs">4 <span>bd</span> 4.5 <span>ba</span> 4,210 <span>sqft</span></div><button class="show" data-home="10125 N Saguaro View Ln" data-img="assets/living_0.webp" data-price="$3,395,000">Book a private showing →</button></div></article>
+  <article class="card rv d3" data-s="pend" data-beds="3" data-price="1.85"><div class="ph"><img src="assets/condo_0.webp" width="900" height="600" loading="lazy" alt="Penthouse lounge chairs facing a city skyline"><span class="badge b-pend">Pending</span><button class="fav" aria-pressed="false" aria-label="Save home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="2"><path d="M12 21s-8-5.3-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5.7-8 11-8 11z"/></svg></button></div><div class="body"><div class="price">$1,850,000</div><div class="addr">Penthouse 2104, Camelback Residences, Phoenix, AZ</div><div class="specs">3 <span>bd</span> 3 <span>ba</span> 2,960 <span>sqft</span></div><button class="show" data-home="Penthouse 2104, Camelback Residences" data-img="assets/condo_0.webp" data-price="$1,850,000">Book a private showing →</button></div></article>
+  <article class="card rv" data-s="sale" data-beds="4" data-price="2.1"><div class="ph"><img src="assets/kitchen_0.webp" width="900" height="600" loading="lazy" alt="Large kitchen with wood cabinets and an island"><span class="badge b-sale">For sale</span><button class="fav" aria-pressed="false" aria-label="Save home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="2"><path d="M12 21s-8-5.3-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5.7-8 11-8 11z"/></svg></button></div><div class="body"><div class="price">$2,095,000</div><div class="addr">5531 E Pinnacle Vista, Scottsdale, AZ</div><div class="specs">4 <span>bd</span> 4 <span>ba</span> 3,780 <span>sqft</span></div><button class="show" data-home="5531 E Pinnacle Vista" data-img="assets/kitchen_0.webp" data-price="$2,095,000">Book a private showing →</button></div></article>
+  <article class="card rv d2" data-s="sold" data-beds="3" data-price="0.98"><div class="ph"><img src="assets/villa_0.webp" width="900" height="600" loading="lazy" alt="Row of stucco family homes under a blue sky"><span class="badge b-sold">Sold</span><button class="fav" aria-pressed="false" aria-label="Save home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="2"><path d="M12 21s-8-5.3-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5.7-8 11-8 11z"/></svg></button></div><div class="body"><div class="price">$975,000</div><div class="addr">18210 N 93rd Way, Scottsdale, AZ</div><div class="specs">3 <span>bd</span> 2.5 <span>ba</span> 2,240 <span>sqft</span></div><button class="show" data-home="18210 N 93rd Way" data-img="assets/villa_0.webp" data-price="Sold $975,000">See similar homes →</button></div></article>
+  <article class="card rv d3" data-s="sale" data-beds="2" data-price="1.29"><div class="ph"><img src="assets/condo_1.webp" width="900" height="600" loading="lazy" alt="Open-plan condo with chandelier and modern kitchen"><span class="badge b-sale">For sale</span><button class="fav" aria-pressed="false" aria-label="Save home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="2"><path d="M12 21s-8-5.3-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5.7-8 11-8 11z"/></svg></button></div><div class="body"><div class="price">$1,290,000</div><div class="addr">Unit 901, The Optima, Scottsdale, AZ</div><div class="specs">2 <span>bd</span> 2 <span>ba</span> 1,880 <span>sqft</span></div><button class="show" data-home="Unit 901, The Optima" data-img="assets/condo_1.webp" data-price="$1,290,000">Book a private showing →</button></div></article>
+ </div>
+ <p id="none" style="display:none;color:var(--muted);margin-top:14px">No sample homes match. Try a wider search.</p>
+</div></section>
+
+<section class="val" id="value">
+ <img src="assets/aerial_0.webp" width="800" height="536" loading="lazy" alt="">
+ <div class="wrap">
+  <div>
+   <div class="eyebrow rv" style="color:var(--brass-l)">Thinking of selling?</div>
+   <h2 class="rv" style="color:#fff">What's your home worth today?</h2>
+   <p class="lead rv">Get a free pricing report built from recent nearby sales, plus a 15-minute call to walk you through it. No obligation to list.</p>
+  </div>
+  <form class="vform rv d2" id="vform" novalidate>
+   <div><label for="va">Property address</label><input id="va" autocomplete="street-address" placeholder="Street, city, ZIP"></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label for="vn">Name</label><input id="vn" autocomplete="name"></div><div><label for="ve">Email</label><input id="ve" type="email" autocomplete="email"></div></div>
+   <div><label for="vt">Timeline</label><select id="vt"><option>Just curious</option><option>Within 3 months</option><option>3–6 months</option><option>6+ months</option></select></div>
+   <div class="err" id="verr"></div>
+   <button class="btn" type="submit">Get my free home value</button>
+   <div class="ok" id="vok">Thanks! Demo website: nothing was sent. On a live site, this goes straight to the agent's CRM.</div>
+  </form>
+ </div>
+</section>
+
+<section id="areas"><div class="wrap">
+ <div class="eyebrow rv">Neighborhood guides</div>
+ <h2 class="rv">Know the street before you buy.</h2>
+ <p class="lead rv" style="margin-bottom:28px">Schools, commute times, HOA rules and recent sales for every area we work in.</p>
+ <div class="hoods">
+  <a class="hood rv" href="#listings"><img src="assets/aerial_0.webp" width="800" height="536" loading="lazy" alt="Hillside homes at golden hour"><div><span>Median $3.1M <span class="sample">SAMPLE</span></span><h3>Paradise Valley</h3></div></a>
+  <a class="hood rv d2" href="#listings"><img src="assets/aerial_1.webp" width="800" height="532" loading="lazy" alt="Aerial view of tree-lined neighborhood streets"><div><span>Median $1.4M</span><h3>North Scottsdale</h3></div></a>
+  <a class="hood rv d3" href="#listings"><img src="assets/aerial_2.webp" width="800" height="534" loading="lazy" alt="City skyline at sunset"><div><span>Median $890K</span><h3>Arcadia &amp; Phoenix</h3></div></a>
+ </div>
+</div></section>
+
+<section class="agent" id="agent" style="background:var(--surface)"><div class="wrap">
+ <div class="portrait rv"><div><b>H&amp;V</b>Agent photo goes here</div></div>
+ <div>
+  <div class="eyebrow rv">Meet the team</div>
+  <h2 class="rv">Local advice, not a sales pitch.</h2>
+  <p class="lead rv">Harper &amp; Vale is a boutique team of four agents. You work with one lead agent from first showing to closing, and we answer texts the same day.</p>
+  <div class="quote rv"><p>"We'd rather tell you a house isn't right than sell you the wrong one."</p><small>Avery Harper, Team Lead <span class="sample">SAMPLE</span></small></div>
+  <a class="btn rv" href="#listings">See current listings</a>
+ </div>
+</div>
+ <div class="wrap"><div class="revs">
+  <div class="rev rv"><div class="st">★★★★★</div><p>"They found us an off-market home two weeks after our first call."</p><small>Sample review · Buyers, North Scottsdale</small></div>
+  <div class="rev rv d2"><div class="st">★★★★★</div><p>"Pricing advice was spot on. We had three offers the first weekend."</p><small>Sample review · Sellers, Arcadia</small></div>
+  <div class="rev rv d3"><div class="st">★★★★★</div><p>"Booking showings online made relocating from Chicago so easy."</p><small>Sample review · Relocation buyer</small></div>
+ </div></div>
+</section>
+
+<section class="cta"><div class="wrap">
+ <div class="eyebrow rv" style="color:var(--brass-l)">Ready when you are</div>
+ <h2 class="rv">Tour a home this week.</h2>
+ <p class="lead rv">Pick a listing, choose a time, and your agent confirms within the hour.</p>
+ <a class="btn brass rv" href="#listings">Book a private showing</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Harper &amp; Vale Realty (fictional demo brokerage) · Equal Housing Opportunity<br>Listing data, prices and statistics are samples. Photos are stock images.</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+ <div class="sheet">
+  <div class="top"><img id="mImg" src="" alt=""><div><b id="mTitle">Private showing</b><span id="mSub"></span></div><button class="x" id="mClose" aria-label="Close">×</button></div>
+  <div class="in" id="mForm">
+   <div><div class="lbl">Tour type</div><div class="typ" id="typ"><button class="pill" type="button" aria-pressed="true">In person</button><button class="pill" type="button" aria-pressed="false">Video tour</button></div></div>
+   <div><div class="lbl">Day</div><div class="days" id="days"></div></div>
+   <div><div class="lbl">Time</div><div class="tms" id="tms"></div></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><div class="lbl">Name</div><input id="mn" autocomplete="name"></div><div><div class="lbl">Phone</div><input id="mp" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+   <div class="err" id="merr"></div>
+   <button class="btn brass" id="mGo" type="button">Request showing</button>
+  </div>
+  <div class="conf" id="mConf"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Showing requested</h3><p class="lead" id="mDone" style="margin:8px auto 12px"></p><p style="font-size:13px;color:var(--muted)">Demo website: nothing was sent.</p></div>
+ </div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>{if(reduce||el.getBoundingClientRect().top<innerHeight)el.classList.add('in');else io.observe(el)});
+// header turns solid after hero
+const hdr=document.getElementById('hdr');new IntersectionObserver(([e])=>hdr.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-80px 0px 0px 0px'}).observe(document.getElementById('hero'));
+// count-up
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||reduce)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1500);el.textContent=pre+Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+// filters + search
+const cards=[...document.querySelectorAll('.card')],none=document.getElementById('none');let fs='all';
+function apply(){const beds=+document.getElementById('beds').value,max=+document.getElementById('max').value,loc=document.getElementById('loc').value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const ok=(fs==='all'||c.dataset.s===fs)&&+c.dataset.beds>=beds&&+c.dataset.price<=max&&(!loc||c.querySelector('.addr').textContent.toLowerCase().includes(loc));c.classList.toggle('hide',!ok);if(ok){n++;c.classList.add('in')}});none.style.display=n?'none':'block'}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(!b)return;document.querySelectorAll('.fbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));fs=b.dataset.f;apply()});
+document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();fs='all';document.querySelectorAll('.fbtn').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));apply();document.getElementById('listings').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+document.querySelectorAll('.fav').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+// valuation form
+document.getElementById('vform').addEventListener('submit',e=>{e.preventDefault();const ok=['va','vn'].every(i=>document.getElementById(i).value.trim())&&/\S+@\S+\.\S+/.test(document.getElementById('ve').value);document.getElementById('verr').textContent=ok?'':'Please add your address, name and a valid email.';document.getElementById('vok').style.display=ok?'block':'none'});
+// showing modal
+const M=document.getElementById('modal'),S={};const press=(g,b)=>g.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===b));
+function build(){const days=document.getElementById('days');days.innerHTML='';const D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];for(let i=1;i<=6;i++){const d=new Date();d.setDate(d.getDate()+i);const b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('aria-pressed','false');b.innerHTML=D[d.getDay()]+'<b>'+d.getDate()+'</b>';b.onclick=()=>{press(days,b);S.d=D[d.getDay()]+', '+d.toLocaleDateString('en-US',{month:'short',day:'numeric'});tms(i)};days.appendChild(b)}tms(0)}
+function tms(seed){const g=document.getElementById('tms');g.innerHTML='';S.t=null;['9:00 AM','10:30 AM','12:00 PM','1:30 PM','3:00 PM','4:30 PM','6:00 PM','7:00 PM'].forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=t;b.setAttribute('aria-pressed','false');if((k+seed*2)%4===3)b.disabled=true;b.onclick=()=>{press(g,b);S.t=t};g.appendChild(b)})}
+document.getElementById('typ').addEventListener('click',e=>{const b=e.target.closest('.pill');if(b)press(document.getElementById('typ'),b)});
+let last;
+document.querySelectorAll('.show').forEach(b=>b.addEventListener('click',()=>{last=b;S.home=b.dataset.home;S.d=null;document.getElementById('mImg').src=b.dataset.img;document.getElementById('mSub').textContent=b.dataset.home+' · '+b.dataset.price;document.getElementById('mForm').style.display='grid';document.getElementById('mConf').style.display='none';document.getElementById('merr').textContent='';build();M.classList.add('open');document.getElementById('mClose').focus()}));
+const close=()=>{M.classList.remove('open');last&&last.focus()};
+document.getElementById('mClose').onclick=close;M.addEventListener('click',e=>{if(e.target===M)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('open'))close()});
+document.getElementById('mGo').onclick=()=>{const n=document.getElementById('mn').value.trim(),p=document.getElementById('mp').value.trim();const miss=[!S.d&&'a day',!S.t&&'a time',!n&&'your name',p.replace(/\D/g,'').length<10&&'a phone number'].filter(Boolean);
+ if(miss.length){document.getElementById('merr').textContent='Please add '+miss.join(', ')+'.';return}
+ const type=document.querySelector('#typ [aria-pressed="true"]').textContent==='Video tour'?'video tour':'in-person showing';
+ document.getElementById('mDone').textContent=n.split(' ')[0]+', your '+type+' of '+S.home+' on '+S.d+' at '+S.t+' is requested. Your agent will text to confirm.';
+ document.getElementById('mForm').style.display='none';document.getElementById('mConf').style.display='block'};
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
